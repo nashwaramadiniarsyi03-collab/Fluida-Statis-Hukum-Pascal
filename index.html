@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pascal Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="header-label">PHYSICS INTERACTIVE LAB</div>
+    <h1>HUKUM PASCAL</h1>
+    <p>Interactive Hydraulic Pressure Simulation</p>
+</header>
+
+<main>
+
+    <section class="intro">
+        <div>
+            <span class="section-number">01 / THEORY</span>
+            <h2>Prinsip Hukum Pascal</h2>
+            <p>Tekanan yang diberikan pada fluida dalam ruang tertutup diteruskan sama besar ke segala arah.</p>
+        </div>
+        <div class="formula">P₁ = P₂</div>
+    </section>
+
+    <div class="dashboard">
+
+        <!-- BAGIAN KIRI: GAMBAR DAN TOMBOL -->
+        <section class="card simulation-card">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">02 / VISUALIZATION</span>
+                    <h2>Hydraulic System</h2>
+                </div>
+                <span class="live-status">
+                    <span class="live-dot"></span> LIVE
+                </span>
+            </div>
+
+            <div class="simulation">
+                <svg id="hydraulic" viewBox="0 0 800 500"
+                     preserveAspectRatio="xMidYMid meet"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <defs>
+                        <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#718394"/>
+                            <stop offset="50%" stop-color="#394b5a"/>
+                            <stop offset="100%" stop-color="#263541"/>
+                        </linearGradient>
+
+                        <linearGradient id="fluid" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#438f91"/>
+                            <stop offset="100%" stop-color="#205b67"/>
+                        </linearGradient>
+
+                        <linearGradient id="carColor" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#8199a8"/>
+                            <stop offset="100%" stop-color="#455b6a"/>
+                        </linearGradient>
+                    </defs>
+
+                    <rect width="800" height="500" fill="#202c35"/>
+
+                    <g stroke="#354550" stroke-width="1" opacity=".5">
+                        <path d="M0 100 H800 M0 200 H800 M0 300 H800 M0 400 H800"/>
+                        <path d="M100 0 V500 M200 0 V500 M300 0 V500 M400 0 V500 M500 0 V500 M600 0 V500 M700 0 V500"/>
+                    </g>
+
+                    <path d="M55 425 H745" stroke="#657782" stroke-width="5"/>
+
+                    <path d="M190 315 V370 Q190 390 210 390 H590 Q610 390 610 370 V245"
+                          fill="none" stroke="#101a22" stroke-width="112"
+                          stroke-linejoin="round"/>
+
+                    <path id="fluidPipe"
+                          d="M190 315 V370 Q190 390 210 390 H590 Q610 390 610 370 V245"
+                          fill="none" stroke="url(#fluid)" stroke-width="100"
+                          stroke-linejoin="round"/>
+
+                    <g id="fluidParticles" fill="#a0c7bc" opacity=".8">
+                        <circle cx="190" cy="345" r="5"/>
+                        <circle cx="190" cy="375" r="5"/>
+                        <circle cx="270" cy="390" r="5"/>
+                        <circle cx="360" cy="390" r="5"/>
+                        <circle cx="450" cy="390" r="5"/>
+                        <circle cx="550" cy="390" r="5"/>
+                        <circle cx="610" cy="350" r="5"/>
+                        <circle cx="610" cy="300" r="5"/>
+                    </g>
+
+                    <rect x="130" y="175" width="120" height="155"
+                          rx="7" fill="url(#metal)" stroke="#91a2ad" stroke-width="3"/>
+                    <rect x="145" y="195" width="90" height="120"
+                          rx="3" fill="#202c35"/>
+
+                    <g id="smallPiston">
+                        <rect x="140" y="260" width="100" height="18" rx="4" fill="#a0afb8"/>
+                        <rect x="178" y="175" width="24" height="85" fill="url(#metal)"/>
+                        <rect x="118" y="160" width="144" height="17" rx="5" fill="#8799a5"/>
+                    </g>
+
+                    <rect x="540" y="115" width="140" height="250"
+                          rx="7" fill="url(#metal)" stroke="#91a2ad" stroke-width="3"/>
+                    <rect x="556" y="140" width="108" height="205"
+                          rx="3" fill="#202c35"/>
+
+                    <g id="bigPiston">
+                        <rect x="550" y="240" width="120" height="22" rx="4" fill="#a0afb8"/>
+                        <rect x="600" y="175" width="20" height="65" fill="url(#metal)"/>
+                        <rect x="520" y="160" width="180" height="17" rx="5" fill="#8799a5"/>
+                        <rect x="510" y="148" width="200" height="12" rx="4" fill="#627786"/>
+                    </g>
+
+                    <g id="car">
+                        <rect x="520" y="68" width="180" height="48" rx="12"
+                              fill="url(#carColor)" stroke="#a1b1ba" stroke-width="2"/>
+                        <path d="M548 68 L572 37 H650 L675 68"
+                              fill="#536d7d" stroke="#a1b1ba" stroke-width="2"/>
+                        <rect x="579" y="43" width="31" height="22" fill="#a1b8c2" opacity=".6"/>
+                        <rect x="616" y="43" width="28" height="22" fill="#a1b8c2" opacity=".6"/>
+                        <circle cx="560" cy="119" r="14" fill="#17232b"/>
+                        <circle cx="660" cy="119" r="14" fill="#17232b"/>
+                    </g>
+
+                    <g stroke="#d39a70" stroke-width="5" stroke-linecap="round" fill="none">
+                        <path d="M190 65 V140"/>
+                        <path d="M178 128 L190 143 L202 128"/>
+                    </g>
+
+                    <text x="190" y="48" fill="#d9b79c" text-anchor="middle" font-size="18" font-weight="bold">F1</text>
+
+                    <g stroke="#9bb8a9" stroke-width="5" stroke-linecap="round" fill="none">
+                        <path d="M610 275 V205"/>
+                        <path d="M598 218 L610 203 L622 218"/>
+                    </g>
+
+                    <text x="650" y="225" fill="#b4d1bf" font-size="18" font-weight="bold">F2</text>
+
+                    <g id="pressureArrows" stroke="#c5a879" fill="none" stroke-width="4" stroke-linecap="round">
+                        <path d="M300 370 V340 M290 350 L300 338 L310 350"/>
+                        <path d="M380 370 V340 M370 350 L380 338 L390 350"/>
+                        <path d="M460 370 V340 M450 350 L460 338 L470 350"/>
+                    </g>
+
+                    <rect x="300" y="235" width="180" height="88" rx="12"
+                          fill="#18242d" stroke="#718894" stroke-width="2"/>
+
+                    <text x="390" y="260" text-anchor="middle" font-size="13" fill="#aab9c0">FLUID PRESSURE</text>
+
+                    <text id="pressureValue" x="390" y="292"
+                          text-anchor="middle" font-size="23" font-weight="bold" fill="#a5c6b4">100 kPa</text>
+
+                    <text id="pressureLevel" x="390" y="311"
+                          text-anchor="middle" font-size="11" fill="#aab9c0">NORMAL PRESSURE</text>
+
+                    <g font-size="15" fill="#d1dce1" text-anchor="middle">
+                        <text x="190" y="455">PISTON KECIL</text>
+                        <text x="610" y="455">PISTON BESAR</text>
+                        <text x="390" y="420">FLUIDA HIDROLIK</text>
+                    </g>
+
+                </svg>
+            </div>
+
+            <div class="pressure-meter">
+                <div class="meter-heading">
+                    <span>INTENSITAS TEKANAN</span>
+                    <strong id="pressurePercent">20%</strong>
+                </div>
+                <div class="meter-track">
+                    <div id="pressureBar"></div>
+                </div>
+                <p id="pressureExplanation">Tekanan fluida mengikuti parameter.</p>
+            </div>
+
+            <div class="animation-controls">
+                <button class="primary-button" onclick="gerakkanPiston()">
+                    ▶ BERIKAN GAYA
+                </button>
+                <button class="secondary-button" onclick="resetPiston()">
+                    ↻ RESET
+                </button>
+            </div>
+
+            <p id="statusAnimasi" class="status">Sistem siap menerima gaya.</p>
+
+        </section>
+
+
+        <!-- BAGIAN KANAN: INPUT DAN HASIL -->
+        <div class="right-panel">
+
+            <section class="card">
+                <span class="section-number">03 / PARAMETERS</span>
+                <h2>Pengaturan Parameter</h2>
+
+                <div class="input-grid">
+                    <div>
+                        <label>Gaya F1 (Newton)</label>
+                        <input type="number" id="f1" value="100" min="0.01" step="any">
+                    </div>
+
+                    <div>
+                        <label>Luas A1 (cm²)</label>
+                        <input type="number" id="a1" value="10" min="0.01" step="any">
+                    </div>
+
+                    <div>
+                        <label>Luas A2 (cm²)</label>
+                        <input type="number" id="a2" value="50" min="0.01" step="any">
+                    </div>
+                </div>
+
+                <button class="primary-button full-button" onclick="hitung()">
+                    PERBARUI SIMULASI
+                </button>
+            </section>
+
+            <section class="card">
+                <span class="section-number">04 / RESULTS</span>
+                <h2>Hasil Perhitungan</h2>
+
+                <div class="results">
+                    <div class="result-box">
+                        <span>GAYA KELUARAN</span>
+                        <h3 id="hasil">500 N</h3>
+                    </div>
+
+                    <div class="result-box">
+                        <span>TEKANAN FLUIDA</span>
+                        <h3 id="tekanan">100.000 Pa</h3>
+                    </div>
+                </div>
+
+                <h3>Proses Perhitungan</h3>
+                <div id="langkah" class="calculation"></div>
+            </section>
+
+        </div>
+    </div>
+
+    <section class="card">
+        <span class="section-number">05 / DATA ANALYSIS</span>
+        <h2>Grafik Hubungan A2 dan F2</h2>
+
+        <p class="description">
+            Arahkan kursor ke titik merah untuk melihat nilai.
+        </p>
+
+        <div class="chart-container">
+            <canvas id="grafik" width="800" height="420"></canvas>
+            <div id="tooltip" class="tooltip"></div>
+        </div>
+
+        <p id="infoGrafik" class="status">Titik merah menunjukkan hasil perhitungan.</p>
+    </section>
+
+    <section class="card conclusion">
+        <span class="section-number">06 / CONCLUSION</span>
+        <h2>Kesimpulan Simulasi</h2>
+        <p id="kesimpulan"></p>
+    </section>
+
+</main>
+
+<footer>
+    <p>PHYSICS INTERACTIVE LAB</p>
+    <p>Media Pembelajaran Fluida Statis | Hukum Pascal</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
